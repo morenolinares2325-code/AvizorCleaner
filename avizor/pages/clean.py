@@ -9,7 +9,7 @@ class CleanPage(ui.Page):
     subtitle = "Primero analiza, marca lo que quieras borrar y después limpia."
 
     def build(self):
-        top = ui.card(self.frame)
+        top = ui.card(self.frame, accent=ui.CYAN)
         top.grid_columnconfigure(0, weight=1)
         self.total = ui.label(top, "Sin analizar", 24, weight="bold")
         self.total.grid(row=0, column=0, sticky="w", padx=18, pady=14)

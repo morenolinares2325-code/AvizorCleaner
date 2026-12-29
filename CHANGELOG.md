@@ -1,5 +1,14 @@
 # Cambios
 
+## 3.2.0 (2026-12-29)
+
+### Visual
+- Paleta de neón sobre fondo oscuro: cian, violeta y magenta.
+- Todas las tarjetas llevan borde, y las métricas un halo de neón alrededor.
+- La puntuación de salud pasa a ser un anillo de progreso con brillo.
+- Gráficas con trazo de neón (tres capas) en lugar de línea plana.
+- Menú lateral, tablas, botones y títulos de sección con el mismo acento.
+
 ## 3.1.0 (2026-12-29)
 
 ### Nuevo

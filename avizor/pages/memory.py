@@ -13,14 +13,14 @@ class RamPage(ui.Page):
     def build(self):
         row = ctk.CTkFrame(self.frame, fg_color="transparent")
         row.pack(fill="x", pady=(0, 14))
-        self.phys = ui.metric(row, "RAM física", 0, 2)
-        self.swap = ui.metric(row, "Archivo de paginación", 1, 2)
+        self.phys = ui.metric(row, "RAM física", 0, 2, accent=ui.PURPLE)
+        self.swap = ui.metric(row, "Archivo de paginación", 1, 2, accent=ui.MAGENTA)
 
-        box = ui.card(self.frame)
-        self.graph = ui.Graph(box, [ui.ACCENT], height=110)
+        box = ui.card(self.frame, accent=ui.PURPLE)
+        self.graph = ui.Graph(box, [ui.PURPLE], height=110)
         self.graph.pack(fill="x", padx=18, pady=14)
 
-        opt = ui.card(self.frame)
+        opt = ui.card(self.frame, accent=ui.OK)
         opt.grid_columnconfigure(0, weight=1)
         ui.label(opt, "Optimizar memoria", 15, weight="bold").grid(row=0, column=0, sticky="w", padx=18, pady=(12, 0))
         self.hint = ui.label(opt, "Recorta procesos y vacía cachés. Con administrador hace efecto completo.", 12, ui.DIM)

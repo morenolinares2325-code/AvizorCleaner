@@ -17,7 +17,7 @@ class DuplicatesPage(ui.Page):
     groups = []
 
     def build(self):
-        top = ui.card(self.frame)
+        top = ui.card(self.frame, accent=ui.MAGENTA)
         top.grid_columnconfigure(0, weight=1)
         self.where = ui.label(top, f"Carpeta: {DuplicatesPage.folder}", 13, anchor="w")
         self.where.grid(row=0, column=0, sticky="w", padx=18, pady=(14, 0))

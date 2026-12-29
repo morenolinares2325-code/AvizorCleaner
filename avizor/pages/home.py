@@ -20,11 +20,11 @@ class HomePage(ui.Page):
     last = None  # último análisis
 
     def build(self):
-        hero = ui.card(self.frame)
+        hero = ui.card(self.frame, accent=ui.CYAN)
         hero.grid_columnconfigure(1, weight=1)
-        self.score = ui.label(hero, "--", 56, weight="bold", width=130)
-        self.score.grid(row=0, column=0, rowspan=2, padx=16, pady=18)
-        self.status = ui.label(hero, "Salud del sistema", 20, weight="bold")
+        self.ring = ui.Ring(hero)
+        self.ring.grid(row=0, column=0, rowspan=2, padx=(20, 18), pady=18)
+        self.status = ui.label(hero, "Salud del sistema", 21, weight="bold")
         self.status.grid(row=0, column=1, sticky="sw")
         self.detail = ui.label(hero, "Pulsa «Analizar PC» para buscar problemas.", 13, ui.DIM)
         self.detail.grid(row=1, column=1, sticky="nw")
@@ -33,7 +33,9 @@ class HomePage(ui.Page):
 
         row = ctk.CTkFrame(self.frame, fg_color="transparent")
         row.pack(fill="x", pady=(0, 14))
-        self.cpu, self.ram, self.disk = (ui.metric(row, t, i) for i, t in enumerate(("CPU", "RAM", "Disco")))
+        self.cpu = ui.metric(row, "CPU", 0, accent=ui.CYAN)
+        self.ram = ui.metric(row, "RAM", 1, accent=ui.PURPLE)
+        self.disk = ui.metric(row, "Disco", 2, accent=ui.MAGENTA)
         psutil.cpu_percent()
 
         self.findings = ctk.CTkFrame(self.frame, fg_color="transparent", height=1)
@@ -67,8 +69,8 @@ class HomePage(ui.Page):
         self.disk(disk.percent, f"{s.human(disk.free)} libres de {s.human(disk.total)}")
         health = s.HealthAnalyzer.calculate(
             {"cpu_usage": cpu, "ram_usage": mem.percent, "disk_usage": disk.percent})
-        self.score.configure(text=str(health["score"]), text_color=health["color"])
-        self.status.configure(text=f"Salud: {health['status']}")
+        self.ring.set(health["score"], health["color"])
+        self.status.configure(text=f"Salud: {health['status']}", text_color=health["color"])
 
     def analyze(self):
         self.detail.configure(text="Analizando…")
@@ -109,11 +111,11 @@ class MonitorPage(ui.Page):
     def build(self):
         row = ctk.CTkFrame(self.frame, fg_color="transparent")
         row.pack(fill="x", pady=(0, 14))
-        self.cpu = ui.metric(row, "CPU", 0, 2)
-        self.ram = ui.metric(row, "RAM", 1, 2)
-        box = ui.card(self.frame)
-        ui.label(box, "CPU (azul)  ·  RAM (verde)", 11, ui.DIM, "bold").pack(anchor="w", padx=18, pady=(12, 4))
-        self.graph = ui.Graph(box, [ui.ACCENT, ui.OK], height=190)
+        self.cpu = ui.metric(row, "CPU", 0, 2, accent=ui.CYAN)
+        self.ram = ui.metric(row, "RAM", 1, 2, accent=ui.OK)
+        box = ui.card(self.frame, accent=ui.CYAN)
+        ui.label(box, "CPU (cian)  ·  RAM (verde)", 11, ui.DIM, "bold").pack(anchor="w", padx=18, pady=(12, 4))
+        self.graph = ui.Graph(box, [ui.CYAN, ui.OK], height=190)
         self.graph.pack(fill="x", padx=18, pady=(0, 14))
         io = ui.card(self.frame)
         self.io = ui.label(io, "Midiendo…", 14, justify="left")

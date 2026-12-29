@@ -49,7 +49,10 @@ class AvizorApp(ctk.CTk):
         side.grid(row=0, column=0, sticky="nsew")
         side.grid_propagate(False)
         side.pack_propagate(False)
-        ui.label(side, "◆ AvizorCleaner", 19, weight="bold").pack(anchor="w", padx=20, pady=(22, 0))
+        brand = ctk.CTkFrame(side, fg_color="transparent")
+        brand.pack(fill="x", padx=20, pady=(22, 0))
+        ui.label(brand, "◆", 19, ui.CYAN, "bold").pack(side="left", padx=(0, 6))
+        ui.label(brand, "AvizorCleaner", 19, weight="bold").pack(side="left")
         ui.label(side, f"Versión {__version__}", 11, ui.DIM).pack(anchor="w", padx=22, pady=(0, 6))
 
         bottom = ctk.CTkFrame(side, fg_color="transparent")
@@ -86,7 +89,7 @@ class AvizorApp(ctk.CTk):
 
         head = ctk.CTkFrame(main, fg_color="transparent")
         head.grid(row=0, column=0, sticky="ew", pady=(0, 12))
-        self.h_title = ui.label(head, "", 26, weight="bold")
+        self.h_title = ui.label(head, "", 27, weight="bold")
         self.h_title.pack(anchor="w")
         self.h_sub = ui.label(head, "", 13, ui.DIM)
         self.h_sub.pack(anchor="w")
@@ -94,11 +97,11 @@ class AvizorApp(ctk.CTk):
         self.container = ctk.CTkFrame(main, fg_color="transparent")
         self.container.grid(row=1, column=0, sticky="nsew")
 
-        log = ui.card(main, pad=False)
+        log = ui.card(main, pad=False, accent=ui.CYAN)
         log.grid(row=2, column=0, sticky="ew", pady=(12, 0))
         bar = ctk.CTkFrame(log, fg_color="transparent")
         bar.pack(fill="x", padx=14, pady=6)
-        ui.label(bar, "ACTIVIDAD", 11, ui.DIM, "bold").pack(side="left")
+        ui.label(bar, "ACTIVIDAD", 11, ui.mix(ui.CYAN, ui.TEXT, 0.35), "bold").pack(side="left")
         self.busy_label = ui.label(bar, "", 11, ui.ACCENT)
         self.busy_label.pack(side="left", padx=10)
         self.log_toggle = ui.button(bar, "Ocultar", self._toggle_log, "ghost", 80, 24)
@@ -131,7 +134,10 @@ class AvizorApp(ctk.CTk):
             self.after_cancel(self._job)
             self._job = None
         for key, b in self.nav.items():
-            b.configure(fg_color=ui.ACCENT if key == name else "transparent")
+            active = key == name
+            b.configure(fg_color=ui.CYAN if active else "transparent",
+                        text_color=ui.BG if active else ui.TEXT,
+                        hover_color=ui.ACCENT_HOVER if active else ui.CARD2)
         for w in self.container.winfo_children():
             w.destroy()
         cls = PAGES[name]

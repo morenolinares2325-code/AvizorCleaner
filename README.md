@@ -1,4 +1,4 @@
-# AvizorCleaner 3.1.0
+# AvizorCleaner 3.2.0
 
 Mantenimiento para Windows 10/11.
 
