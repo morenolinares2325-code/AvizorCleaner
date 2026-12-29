@@ -1,0 +1,6 @@
+build/
+dist/
+reports/
+__pycache__/
+*.pyc
+ai_providers.json
